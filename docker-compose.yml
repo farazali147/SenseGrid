@@ -1,0 +1,23 @@
+services:
+
+  mysql:
+    image: mysql:8.4
+    container_name: home-energy-mysql
+
+    environment:
+      MYSQL_DATABASE: home_energy
+      MYSQL_USER: homeenergy
+      MYSQL_PASSWORD: homeenergy
+      MYSQL_ROOT_PASSWORD: root
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
