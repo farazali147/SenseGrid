@@ -1,0 +1,19 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: device-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/home_energy
+    username: homeenergy
+    password: homeenergy
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+  flyway:
+    enabled: true

@@ -1,0 +1,20 @@
+CREATE TABLE devices (
+ id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+
+ name VARCHAR(100) NOT NULL,
+
+ type VARCHAR(50) NOT NULL,
+
+ location VARCHAR(100),
+
+ user_id BIGINT NOT NULL,
+
+ manufacturer VARCHAR(100),
+
+ model VARCHAR(100),
+
+ active TINYINT(1) NOT NULL DEFAULT 1
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
