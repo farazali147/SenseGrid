@@ -1,9 +1,12 @@
+server:
+  port: 8080
+
 spring:
   application:
     name: user-service
 
   datasource:
-    url: jdbc:mysql://localhost:3306/home_energy
+    url: jdbc:mysql://127.0.0.1:3306/home_energy?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
     username: homeenergy
     password: homeenergy
 
@@ -14,3 +17,4 @@ spring:
 
   flyway:
     enabled: true
+    table: flyway_schema_history

@@ -12,7 +12,6 @@
         <version>4.0.8</version>
         <relativePath/>
     </parent>
-
     <groupId>com.homeenergy</groupId>
     <artifactId>home-energy-platform</artifactId>
     <version>1.0-SNAPSHOT</version>
@@ -21,11 +20,30 @@
 
     <name>home-energy-platform</name>
     <description>Home Energy Tracker Microservices Platform</description>
+    <build>
+        <plugins>
 
+            <plugin>
+                <groupId>org.flywaydb</groupId>
+                <artifactId>flyway-maven-plugin</artifactId>
+                <version>11.14.1</version>
+
+                <configuration>
+                    <url>jdbc:mysql://127.0.0.1:3306/home_energy?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC</url>
+                    <user>homeenergy</user>
+                    <password>homeenergy</password>
+                    <table>flyway_schema_history</table>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
     <modules>
         <module>user-service</module>
         <module>device-service</module>
         <module>ingestion-service</module>
+        <module>usage-service</module>
+
     </modules>
 
 </project>
