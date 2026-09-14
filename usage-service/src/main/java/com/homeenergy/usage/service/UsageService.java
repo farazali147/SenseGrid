@@ -38,6 +38,7 @@ public class UsageService {
     private final DeviceClient deviceClient;
     private final UserClient userClient;
     private final KafkaTemplate<String, AlertingEvent> kafkaTemplate;
+        private final ThresholdAlertService thresholdAlertService;
 
     @Value("${influx.bucket}")
     private String influxBucket;
@@ -49,12 +50,14 @@ public class UsageService {
             InfluxDBClient influxDBClient,
             DeviceClient deviceClient,
             UserClient userClient,
-            KafkaTemplate<String, AlertingEvent> kafkaTemplate) {
+            KafkaTemplate<String, AlertingEvent> kafkaTemplate,
+            ThresholdAlertService thresholdAlertService) {
 
         this.influxDBClient = influxDBClient;
         this.deviceClient = deviceClient;
         this.userClient = userClient;
         this.kafkaTemplate = kafkaTemplate;
+        this.thresholdAlertService = thresholdAlertService;
     }
 
     @KafkaListener(
@@ -239,40 +242,12 @@ public class UsageService {
                             .mapToDouble(DeviceEnergy::getEnergyConsumed)
                             .sum();
 
-            if (totalConsumption > threshold) {
-
-                log.info(
-                        "ALERT: User {} exceeded threshold. Consumption={}, Threshold={}",
-                        userId,
-                        totalConsumption,
-                        threshold
-                );
-
-                AlertingEvent alertingEvent =
-                        AlertingEvent.builder()
-                                .userId(userId)
-                                .message(
-                                        "Energy consumption threshold exceeded"
-                                )
-                                .threshold(threshold)
-                                .energyConsumed(totalConsumption)
-                                .email(userEmailMap.get(userId))
-                                .build();
-
-                kafkaTemplate.send(
-                        "energy-alerts",
-                        alertingEvent
-                );
-
-            } else {
-
-                log.info(
-                        "User {} is within threshold. Consumption={}, Threshold={}",
-                        userId,
-                        totalConsumption,
-                        threshold
-                );
-            }
+            thresholdAlertService.evaluate(
+                    userId,
+                    userEmailMap.get(userId),
+                    threshold,
+                    totalConsumption
+            );
         }
     }
 

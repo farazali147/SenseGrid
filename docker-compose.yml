@@ -1,5 +1,4 @@
 services:
-
   mysql:
     image: mysql:8.4
     container_name: home-energy-mysql
@@ -18,7 +17,6 @@ services:
       - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
 
     restart: unless-stopped
-
 
   kafka:
     image: apache/kafka:latest
@@ -52,7 +50,13 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
 
     restart: unless-stopped
-
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: home-energy-mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    restart: unless-stopped
   influxdb:
     image: influxdb:2.7.12
     container_name: home-energy-influxdb
@@ -73,7 +77,52 @@ services:
       - influxdb_config:/etc/influxdb2
 
     restart: unless-stopped
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3.3
+    container_name: home-energy-keycloak
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "8180:8080"
+    volumes:
+      - ./keycloak/realm:/opt/keycloak/data/import:ro
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    container_name: home-energy-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:12.1.1
+    container_name: home-energy-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
 volumes:
   mysql_data:
   influxdb_data:
   influxdb_config:
+  prometheus_data:
+  grafana_data:

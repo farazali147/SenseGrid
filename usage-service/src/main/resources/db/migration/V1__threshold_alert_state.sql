@@ -1,0 +1,9 @@
+CREATE TABLE threshold_alert_state (
+    user_id BIGINT NOT NULL,
+    threshold DOUBLE NOT NULL,
+    active TINYINT(1) NOT NULL DEFAULT 0,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id)
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;

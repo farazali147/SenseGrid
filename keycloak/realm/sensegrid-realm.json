@@ -1,0 +1,53 @@
+{
+  "realm": "sensegrid",
+  "enabled": true,
+  "displayName": "SenseGrid Development",
+  "registrationAllowed": false,
+  "clients": [
+    {
+      "clientId": "sensegrid-gateway",
+      "name": "SenseGrid Gateway",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "redirectUris": ["http://localhost:8090/*"],
+      "webOrigins": ["http://localhost:8090"]
+    }
+  ],
+  "roles": {
+    "realm": [
+      { "name": "USER", "description": "Standard SenseGrid user" },
+      { "name": "ADMIN", "description": "SenseGrid administrator" }
+    ]
+  },
+  "users": [
+    {
+      "username": "dev-user",
+      "enabled": true,
+      "email": "dev-user@example.test",
+      "firstName": "Development",
+      "lastName": "User",
+      "credentials": [
+        { "type": "password", "value": "dev-user-password", "temporary": false }
+      ],
+      "realmRoles": ["USER"]
+    },
+    {
+      "username": "dev-admin",
+      "enabled": true,
+      "email": "dev-admin@example.test",
+      "firstName": "Development",
+      "lastName": "Admin",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-admin-password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["USER", "ADMIN"]
+    }
+  ]
+}

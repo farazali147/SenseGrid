@@ -4,6 +4,7 @@ import lombok.Builder;
 
 @Builder
 public record AlertingEvent(
+        String eventId,
         Long userId,
         String message,
         double threshold,
