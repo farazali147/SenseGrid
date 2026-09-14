@@ -1,0 +1,1 @@
+Older appliances such as refrigerators, washing machines, and water heaters can consume more energy than modern efficient models. Checking energy ratings and running high-draw appliances with full loads can reduce per-cycle energy use.

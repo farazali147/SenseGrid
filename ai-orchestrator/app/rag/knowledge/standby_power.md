@@ -1,0 +1,1 @@
+Standby power, also called phantom load, comes from devices left plugged in while off or idle. Chargers, TVs, game consoles, and other electronics can contribute to this waste; smart power strips can reduce idle consumption.

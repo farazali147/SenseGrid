@@ -1,0 +1,1 @@
+Many utilities charge more during peak demand hours, often from late afternoon into evening. Shifting high-energy activities such as laundry, dishwashing, and EV charging to off-peak periods can reduce cost without changing total consumption.
