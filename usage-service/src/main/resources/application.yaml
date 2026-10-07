@@ -18,7 +18,7 @@ spring:
     name: usage-service
 
   kafka:
-    bootstrap-servers: localhost:9092
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     consumer:
       group-id: usage-service
       auto-offset-reset: earliest
@@ -29,9 +29,9 @@ spring:
         spring.json.add.type.headers: false
 
   datasource:
-    url: jdbc:mysql://localhost:3306/home_energy
-    username: homeenergy
-    password: homeenergy
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:home_energy}
+    username: ${MYSQL_USER:homeenergy}
+    password: ${MYSQL_PASSWORD:homeenergy}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
@@ -42,18 +42,18 @@ spring:
     enabled: true
     table: usage_flyway_schema_history
     baseline-on-migrate: true
-    baseline-version: 1
+    baseline-version: 0
 
 device:
   service:
-    url: http://localhost:8081/api/v1/device
+    url: ${DEVICE_SERVICE_URL:http://localhost:8081}/api/v1/device
 
 user:
   service:
-    url: http://localhost:8080/api/v1/user
+    url: ${USER_SERVICE_URL:http://localhost:8080}/api/v1/user
 
 influx:
-  url: http://localhost:8086
-  token: home-energy-dev-token
-  org: home-energy
-  bucket: energy
+  url: ${INFLUXDB_URL:http://localhost:8086}
+  token: ${INFLUXDB_TOKEN:home-energy-dev-token}
+  org: ${INFLUXDB_ORG:home-energy}
+  bucket: ${INFLUXDB_BUCKET:energy}

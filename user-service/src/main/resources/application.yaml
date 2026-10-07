@@ -18,9 +18,9 @@ spring:
     name: user-service
 
   datasource:
-    url: jdbc:mysql://127.0.0.1:3306/home_energy?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-    username: homeenergy
-    password: homeenergy
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:home_energy}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${MYSQL_USER:homeenergy}
+    password: ${MYSQL_PASSWORD:homeenergy}
 
   jpa:
     hibernate:

@@ -60,7 +60,7 @@ The Validator checks LLM kWh and percentage claims against authoritative Usage a
 
 Copy `.env.example` to `.env` for local development. It includes `USAGE_SERVICE_URL`, `USER_SERVICE_URL`, `DEVICE_SERVICE_URL`, `KAFKA_BOOTSTRAP_SERVERS`, `KAFKA_AI_ENABLED`, `KAFKA_ALERT_TOPIC`, `KAFKA_CONSUMER_GROUP`, `LLM_PROVIDER`, `LLM_MODEL`, `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_TIMEOUT_SECONDS`, `RAG_TOP_K`, and `LOG_LEVEL`. The example file never contains a real key.
 
-When running on the host, `localhost` is correct for published local infrastructure ports. In a container deployment, use service names such as `kafka:9092` and `usage-service:8083`; `localhost` is wrong for container-to-container calls. The current root Compose file contains infrastructure only, so the Java services are still run locally and the existing Compose architecture remains unchanged.
+When running on the host, `localhost` is correct for published local infrastructure ports. In the Docker Compose deployment, use service names such as `kafka:29092` and `usage-service:8083`; `localhost` is wrong for container-to-container calls. The root Compose file starts the Java services and AI orchestrator together with the infrastructure services.
 
 ## Local setup and tests
 

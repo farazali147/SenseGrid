@@ -9,33 +9,36 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/sensegrid}
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:8180/realms/sensegrid/protocol/openid-connect/certs}
   cloud:
     gateway:
-      routes:
-        - id: user-service
-          uri: ${USER_SERVICE_URL:http://localhost:8080}
-          predicates:
-            - Path=/api/v1/user/**
-        - id: device-service
-          uri: ${DEVICE_SERVICE_URL:http://localhost:8081}
-          predicates:
-            - Path=/api/v1/device/**
-        - id: ingestion-service
-          uri: ${INGESTION_SERVICE_URL:http://localhost:8082}
-          predicates:
-            - Path=/api/v1/ingestion/**
-        - id: usage-service
-          uri: ${USAGE_SERVICE_URL:http://localhost:8083}
-          predicates:
-            - Path=/api/v1/usage/**
-        - id: alert-service
-          uri: ${ALERT_SERVICE_URL:http://localhost:8084}
-          predicates:
-            - Path=/api/v1/alert/**
-        - id: ai-orchestrator
-          uri: ${AI_ORCHESTRATOR_URL:http://localhost:8000}
-          predicates:
-            - Path=/api/v1/insights/**,/health
+      server:
+        webflux:
+          routes:
+            - id: user-service
+              uri: ${USER_SERVICE_URL:http://localhost:8080}
+              predicates:
+                - Path=/api/v1/user/**
+            - id: device-service
+              uri: ${DEVICE_SERVICE_URL:http://localhost:8081}
+              predicates:
+                - Path=/api/v1/device/**
+            - id: ingestion-service
+              uri: ${INGESTION_SERVICE_URL:http://localhost:8082}
+              predicates:
+                - Path=/api/v1/ingestion,/api/v1/ingestion/**
+            - id: usage-service
+              uri: ${USAGE_SERVICE_URL:http://localhost:8083}
+              predicates:
+                - Path=/api/v1/usage/**
+            - id: alert-service
+              uri: ${ALERT_SERVICE_URL:http://localhost:8084}
+              predicates:
+                - Path=/api/v1/alert/**
+            - id: ai-orchestrator
+              uri: ${AI_ORCHESTRATOR_URL:http://localhost:8000}
+              predicates:
+                - Path=/api/v1/insights/**,/health
 
 management:
   endpoints:

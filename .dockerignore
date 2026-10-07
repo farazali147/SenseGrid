@@ -1,0 +1,14 @@
+.git
+.github
+.idea
+.vscode
+**/target
+**/.mvn/wrapper
+**/*.log
+**/hs_err_pid*
+**/replay_pid*
+.env
+*.env
+.pytest_cache
+**/__pycache__
+**/*.pyc

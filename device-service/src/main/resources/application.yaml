@@ -18,9 +18,9 @@ spring:
     name: device-service
 
   datasource:
-    url: jdbc:mysql://localhost:3306/home_energy
-    username: homeenergy
-    password: homeenergy
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:home_energy}
+    username: ${MYSQL_USER:homeenergy}
+    password: ${MYSQL_PASSWORD:homeenergy}
 
   jpa:
     hibernate:
